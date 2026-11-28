@@ -60,7 +60,9 @@
 | penday | 사용 | ko, en | /go/penday | ko "펜데이 받기", en "Get PenDay" |
 | bojogeum | 사용 (한국 전용) | ko | /go/bojogeum | ko "지원콕 받기" |
 | multech | 사용 (한국 전용) | ko | /go/multech | ko "물한잔 받기" |
-| 댕댕마일·100 Bites | 사실 목록 없음 (이사 중·출시 전) | - | - | - |
+| daengmile | 사용 (한국 전용) | ko | /go/daengmile | ko "댕댕마일 받기" |
+| rainjar | 사용 (미국 전용, Android) | en, es | /go/rainjar | en "Get RainJar", es "Descargar RainJar" |
+| hundredbites | 사용 (iPhone 전용) | en | /go/hundredbites | en "Get 100 Bites" |
 | 나란히 한걸음 | 홍보 안 함 (사장 결정 2026-11-16) | - | - | - |
 
 언어 원칙 (사장 결정 2026-11-16):
@@ -126,6 +128,23 @@ https://mungworks.com/go/<앱>?utm_source=mungworks&amp;utm_medium=guide&amp;utm
 - multech|ko|water-intake-log(하루 물 마신 양 기록하는 방법)
 - multech|ko|water-widget-home(홈 화면에서 물 마신 기록 바로 남기는 방법)
 - multech|ko|water-points-coupon(물 마시고 포인트로 모바일 쿠폰 받는 방법)
+
+### daengmile
+- daengmile|ko|dog-walk-record-app(강아지 산책 거리·경로 기록하는 방법)
+- daengmile|ko|dog-heartworm-schedule-reminder(심장사상충·예방접종 날짜 잊지 않게 알림 받는 방법)
+- daengmile|ko|dog-walk-family-share(가족과 강아지 산책 기록 같이 보는 방법)
+- daengmile|ko|dog-training-check(앉아·기다려 같은 기본 훈련 매일 체크하는 방법)
+
+### rainjar
+- rainjar|en|how-much-rain-did-i-get(How to find out how much rain fell on your field last night)
+- rainjar|es|cuanta-lluvia-cayo(cómo saber cuánta lluvia cayó en tu terreno)
+- rainjar|en|virtual-rain-gauge(Virtual rain gauge: checking rainfall without emptying a gauge)
+- rainjar|en|compare-rain-gauge-radar(Why your rain gauge and radar rainfall totals differ)
+
+### hundredbites
+- hundredbites|en|track-baby-first-100-foods(How to track your baby's first 100 foods)
+- hundredbites|en|allergen-introduction-log(How to keep a log while introducing common allergens)
+- hundredbites|en|baby-food-reaction-log(How to log meals and symptoms to show your pediatrician)
 
 ## 5. 조사
 - 그 언어로 웹 검색을 3~5회 한다. 확인한 사실만 쓴다.
@@ -233,6 +252,36 @@ https://mungworks.com/go/<앱>?utm_source=mungworks&amp;utm_medium=guide&amp;utm
   - 적립과 교환에는 인터넷 연결이 필요하다.
 - 쓰지 않는 것: 데이터 저장 방식, 유료 결제 여부, 포인트 액수·적립 비율·쿠폰 금액·쿠폰 브랜드 이름, 교환 장애 이력
 
+### 6-G. daengmile (댕댕마일) — 한국 전용, 스토어 설명·개인정보처리방침으로 확인 2026-11-28
+- 소개 방향: 반려견 산책·건강 기록 앱이고 마일은 덤이다 (App Store 설명과 같은 방향).
+- 산책 기록: GPS 로 경로와 거리를 기록한다. 산책 중 앱을 닫아도 기록이 이어진다. 위치는 산책 중에만 쓴다.
+- 건강 스케줄: 심장사상충·광견병·미용·스케일링 같은 반복 일정을 등록하면 때맞춰 알려 준다.
+- 유치원 등원·기본 훈련(앉기·기다리기·엎드리기) 매일 체크, 오늘의 반려견 퀴즈(하루 10문제), 월간 산책 리포트
+- 산책 자랑 게시판(사진·하트·댓글), 가족 초대해 한 강아지를 같이 관리
+- 마일: 산책·일정·훈련 체크로 쌓이고 모바일 쿠폰·포인트로 교환한다. 하루 한도가 있다.
+  - 교환처(사장 확인 2026-11-28): 편의점·카페·다이소·네이버페이·쿠팡페이 등. 글에는 브랜드 이름 대신 "편의점·카페·생활용품점 쿠폰, 간편결제 포인트"처럼 종류로 쓴다 (교환처는 자주 바뀐다).
+- 회원가입 없이 시작한다. 설정에서 언제든 계정을 삭제할 수 있다. 내 산책 코스(GPS 경로)는 기기에만 저장되고, 커뮤니티 글에 공개를 고른 경우만 그 글에 저장된다.
+- 쓰지 않는 것: 마일 액수·적립 비율, 교환처 브랜드 이름, 앱을 지우면 마일이 사라진다는 경고 외의 계정 세부, 결제 여부
+
+### 6-R. rainjar (RainJar) — 미국 전용·Android, Play 설명·개인정보처리방침으로 확인 2026-11-28
+- 미국 본토 48개 주의 농장·목장·텃밭용 가상 우량계. 밭 위치를 고르면 매일 아침 7시에 지난 24시간 강우 합계를 알려 준다.
+- 데이터: NOAA MRMS (레이더와 우량계를 합친 1km 격자). "NOAA does not endorse this app" 를 본문에 한 번 쓴다.
+- 기능: 인치·밀리미터, 시간별 강우 띠, 7일 합계, 강우 기록 표, 아침 7시 알림, 홈 화면 위젯(Android), 내 우량계 값을 레이더 값 옆에 기록, 레이더 자료가 빠진 시간 표시. 영어·스페인어.
+- 무료: 밭 1곳, 기록 4주, 광고 있음. Pro: 밭 최대 10곳, 기록 16주, 광고 없음 — 평생권 또는 연간 구독(자동 갱신). "No subscription" 이라고 쓰지 않는다. 금액은 쓰지 않는다.
+- 데이터: 계정이 없다. 밭 이름·좌표·우량계 기록은 기기에 저장되고, 강우 조회 때 좌표만(이름 없이) 비 자료 서버로 보낸다. "Use my location" 은 누를 때 한 번만 쓰고 백그라운드 추적은 없다.
+- 지원 지역은 미국 본토 48개 주뿐이다. iPhone 버전은 없다.
+
+### 6-H. hundredbites (100 Bites) — iPhone 전용, App Store 설명으로 확인 2026-11-28
+- 아기 이유식 첫 100가지 음식과 흔한 알레르기 유발 식품 9가지를 기록하는 앱.
+- 100칸 보드: 새 음식을 먹이면 칸을 누른다. 100칸 모두 무료.
+- 알레르기 유발 식품 9가지: 시작한 것, 지켜보는 중인 것, 계속 먹여야 하는 것을 보여 준다. 진단받은 알레르기는 한 번 표시하면 "피하기"로 두고 알림에서 뺀다.
+- 실제 식사 기록: 재료를 모두 넣고(내 레시피 포함) 들어 있는 알레르기 식품을 표시한다.
+- 증상을 기록하면, 그 전 24시간 동안 먹은 것 중 반복해서 나오는 재료를 좁혀 보여 준다 — 소아과 의사에게 물어볼 거리로.
+- 알레르기 식품을 계속 먹이도록 부드러운 알림. 소아과용 PDF·CSV 내보내기.
+- 데이터: 기록은 폰에만 저장된다. 계정·서버 없음.
+- 결제: 광고와 함께 무료. 한 번 결제하면 광고가 없어지고 보고서가 바로 열린다. 금액은 쓰지 않는다.
+- Android 버전은 없다.
+
 ## 7. 공통 글 규칙
 - 문체: 자연스럽게 쓴다. 한국어는 존댓말.
 - 길이(본문): ko·ja는 공백 빼고 1,200~2,000자, en·it·es·de·fr·pt는 650~1,000단어 (2026-11-16 상향 — 짧은 글은 색인되지 않음). 분량을 채우려고 같은 말을 반복하지 않는다. 그 나라 사용자가 실제로 겪는 상황·원인별 해결 순서·자주 묻는 질문으로 채운다.
@@ -295,6 +344,22 @@ https://mungworks.com/go/<앱>?utm_source=mungworks&amp;utm_medium=guide&amp;utm
 - "앱테크", "돈 벌기", "현금", "부업"이라고 쓰지 않는다. 포인트는 덤이다.
 - 하루 물 권장량 숫자(ml·리터·잔 수)와 물의 건강 효과 단정(살이 빠진다 등)을 쓰지 않는다. 목표는 "앱이 내 몸과 계절에 맞춰 정해 준다"로만 쓴다.
 - 기계 확인 금지 문자열에 추가: "앱테크", "현금", "ml", "리터"
+
+### 7-G. daengmile 추가 규칙
+- "앱테크", "돈 벌기", "현금", "부업"이라고 쓰지 않는다. 마일은 덤이다.
+- 예방접종·구충 시기, 약 이름·용량, 증상 판단 같은 수의학 조언을 쓰지 않는다. 일정은 "동물병원과 상의해 정한 날짜를 등록"으로만 쓴다.
+- 기계 확인 금지 문자열에 추가: "앱테크", "현금", "스타벅스", "다이소", "네이버페이", "쿠팡페이"
+
+### 7-R. rainjar 추가 규칙
+- 강우량은 추정치이고 실제 우량계와 다를 수 있다는 문장을 본문에 한 번 넣는다 (그 언어로).
+- 미국 본토 48개 주만 된다는 문장을 본문에 한 번 넣는다.
+- 농사 판단(관수·파종·수확 시기)을 지시하지 않는다. "참고 자료"로만 쓴다.
+- 기계 확인 금지 문자열에 추가: "no subscription", "sin suscripción", "unlimited"
+
+### 7-H. hundredbites 추가 규칙 (건강 글)
+- 알레르기 진단, 음식 도입 시기·양, 증상 판단을 쓰지 않는다.
+- 본문에 한 번 넣는 문장 (App Store 문구 그대로 뜻을 살려): 100 Bites is a record-keeping tool. It does not diagnose allergies or give medical advice. Talk to your pediatrician before introducing allergens, and never re-feed a suspected food to test it. For trouble breathing, swelling or repeated vomiting, call emergency services.
+- 기계 확인 금지 문자열에 추가: "diagnose your", "cure", "safe to feed", "unlimited"
 
 ## 8. HTML
 - guide/hwp-kakao-android/index.html 을 템플릿으로 쓴다.
