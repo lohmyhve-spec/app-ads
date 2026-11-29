@@ -285,10 +285,10 @@ https://mungworks.com/go/<앱>?utm_source=mungworks&amp;utm_medium=guide&amp;utm
 ## 7. 공통 글 규칙
 - 문체: 자연스럽게 쓴다. 한국어는 존댓말.
 - 길이(본문): ko·ja는 공백 빼고 1,200~2,000자, en·it·es·de·fr·pt는 650~1,000단어 (2026-11-16 상향 — 짧은 글은 색인되지 않음). 분량을 채우려고 같은 말을 반복하지 않는다. 그 나라 사용자가 실제로 겪는 상황·원인별 해결 순서·자주 묻는 질문으로 채운다.
-- h2는 2~4개, 단계 중심으로 쓴다.
+- h2는 2~4개, 단계 중심으로 쓴다. (아래 "자주 묻는 질문" h2 는 이 개수에 넣지 않는다)
 - 제목은 40자 이내(라틴 문자 언어는 60자 이내), 메타 설명은 한두 문장.
-- 쓸 수 있는 태그: h2, ol, ul, li, p, 그리고 mungworks.com 안으로 가는 a 만
-  - 이미지·스크립트·외부 링크 금지
+- 쓸 수 있는 태그: h2, h3(자주 묻는 질문 안에서만), ol, ul, li, p, 그리고 mungworks.com 안으로 가는 a 만
+  - 이미지·스크립트·외부 링크 금지 (구조화 데이터 script 는 guide_links.py 가 넣는다 — 직접 쓰지 않는다)
   - 같은 언어 기존 글로 가는 내부 링크는 한 번까지
 - "무료"를 강조할 때:
   - 우리 앱 기준으로만 쓴다(예: "free to use with ads, no subscription").
@@ -300,6 +300,18 @@ https://mungworks.com/go/<앱>?utm_source=mungworks&amp;utm_medium=guide&amp;utm
   - 그다음 기본 기능·구글 드라이브·웹처럼 앱 이름이 없는 방법을 쓴다.
   - 마지막에 안 될 때 확인할 것을 쓴다.
 - 공개 저장소라서 다음은 금지: play.google.com, apps.apple.com, Gmail 주소, 전화번호, 키, 비밀번호
+
+### 7-0. AI 검색(GEO) 글 구조 (사장 지시 2026-11-29 "geo seo 최적화")
+구글 AI 개요·ChatGPT·퍼플렉시티·네이버 AI 브리핑이 글을 그대로 뽑아 인용하기 쉽게 쓴다. 구글 기준으로 이것도 결국 SEO 다 — 특수 파일(llms.txt)은 만들지 않는다.
+- 제목: 그 나라 사람이 실제로 검색창·AI 에 치는 질문 문장에 가깝게 쓴다 (예: "갤럭시에서 hwp 파일이 안 열릴 때 해결법").
+- 첫 문단(h1 바로 아래 <p class="sub">): 질문에 대한 답을 2~3문장으로 먼저 쓴다. 이 문단만 떼어 읽어도 답이 되어야 한다. 배경 설명으로 시작하지 않는다.
+- 앱 정체 문장: 본문에서 앱을 처음 말할 때 한 번, "<앱 이름>은 Mung Works(멍뭉이)가 만든 <한 줄 기능> 앱입니다" 형태로 누가 만든 무슨 앱인지 쓴다 (그 언어로).
+- 한 문장에 사실 하나. 단계는 번호 목록(ol)으로, 각 단계는 동사로 시작한다. 메뉴·버튼 이름은 화면 글자 그대로 쓴다.
+- 자주 묻는 질문: CTA 위에 <h2 id="faq"> 를 두고 질문 3개를 <h3>질문</h3><p>답</p> 로 쓴다.
+  - h2 글자: ko "자주 묻는 질문", en "FAQ", ja "よくある質問", es "Preguntas frecuentes", it "Domande frequenti", de "Häufige Fragen", fr "Questions fréquentes", pt "Perguntas frequentes"
+  - 질문은 실제 검색에서 본 질문 문장, 답은 1~2문장. 사실 목록 밖 내용은 쓰지 않는다.
+  - guide_links.py 가 이 부분을 읽어 FAQ 구조화 데이터를 자동으로 만든다. id="faq" 를 빼먹으면 검사에서 FAQ 가 빠진다.
+- 숫자를 쓸 때는 어디서 나온 숫자인지 문장 안에 밝힌다. 출처 없는 숫자는 쓰지 않는다.
 
 ### 7-F. feverpal 추가 규칙 (건강 글)
 - 쓰지 않는 것:
@@ -395,7 +407,8 @@ https://mungworks.com/go/<앱>?utm_source=mungworks&amp;utm_medium=guide&amp;utm
 - "{{" 가 0개인지
 - 금지 문자열이 0개인지(style 블록 안의 CSS 색상 코드는 제외)
 - style 블록이 템플릿과 같은지
-- script·img·외부 링크가 0개인지
+- 구조화 데이터(<script type="application/ld+json">)가 정확히 1개이고, 그 밖의 script·img·외부 링크가 0개인지
+- <h2 id="faq"> 아래 h3 질문이 3개인지
 
 ## 10. 올리기
 - 최신 main에서 브랜치를 만든다: draft/<ko면 slug, 아니면 언어코드-slug>-YYYYMMDD

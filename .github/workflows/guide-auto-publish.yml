@@ -72,8 +72,12 @@ jobs:
               grab = lambda s: s[s.index('<style>'):s.index('</style>')]
               if grab(h) != grab(ref):
                   fail.append('8) style 블록이 기준 글과 다름')
-              if '<script' in h.lower() or '<img' in h.lower():
-                  fail.append('9) script/img 금지')
+              lds = re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, re.S)
+              h_noid = re.sub(r'<script type="application/ld\+json">.*?</script>', '', h, flags=re.S)
+              if len(lds) != 1:
+                  fail.append(f'9) 구조화 데이터(ld+json)는 1개여야 함: {len(lds)}개')
+              if '<script' in h_noid.lower() or '<img' in h_noid.lower():
+                  fail.append('9) script(구조화 데이터 외)/img 금지')
               for a in re.findall(r'href="([^"]+)"', h):
                   if not a.startswith('https://mungworks.com/'):
                       fail.append(f'10) 외부 링크: {a}')
