@@ -7,7 +7,7 @@
 
 규칙: 기존 글의 <style> 은 건드리지 않는다. 관련 글 블록은 <!-- related --> ~ <!-- /related --> 사이만 바꾼다.
 """
-import html, os, re, sys, glob
+import html, json, os, re, sys, glob
 
 SITE = "https://mungworks.com/"
 LANGS = ["ko", "en", "ja", "es", "it", "de", "fr", "pt"]
@@ -114,11 +114,57 @@ def write_hub(lang, allposts):
     if old != page: open(p, "w", encoding="utf-8").write(page)
     return p
 
+ORG = {"@type": "Organization", "name": "Mung Works", "alternateName": "멍뭉이",
+       "url": SITE, "email": "contact@mungworks.com"}
+FAQ_ID = re.compile(r'<h2 id="faq">.*?</h2>(.*?)(?=<h2|<a class="cta"|<!-- related -->|<footer)', re.S)
+
+def _text(x): return html.unescape(re.sub(r"<[^>]+>", "", x)).strip()
+
+def ld_block(post):
+    lang = post["lang"]; lab = L[lang]
+    graph = [
+        {"@type": "Article", "headline": post["title"], "description": post["desc"], "inLanguage": lang,
+         "url": post["url"], "mainEntityOfPage": post["url"], "datePublished": post["date"], "dateModified": post["date"],
+         "author": ORG, "publisher": ORG,
+         "about": {"@type": "SoftwareApplication", "name": app_label(post["app"], lang), "applicationCategory": "MobileApplication",
+                   "publisher": ORG, "url": SITE + "go/" + post["app"] + "/"} if post["app"] != "etc" else None},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Mung Works", "item": SITE},
+            {"@type": "ListItem", "position": 2, "name": lab[0], "item": hub_url(lang)},
+            {"@type": "ListItem", "position": 3, "name": post["title"], "item": post["url"]}]},
+    ]
+    if graph[0]["about"] is None: del graph[0]["about"]
+    h = open(post["path"], encoding="utf-8").read()
+    m = FAQ_ID.search(h)
+    if m:
+        qa = re.findall(r"<h3>(.*?)</h3>\s*(.*?)(?=<h3>|$)", m.group(1), re.S)
+        items = [{"@type": "Question", "name": _text(q), "acceptedAnswer": {"@type": "Answer", "text": _text(a)}} for q, a in qa if _text(q) and _text(a)]
+        if items: graph.append({"@type": "FAQPage", "mainEntity": items})
+    data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return '<!-- ld -->\n<script type="application/ld+json">' + data + '</script>\n<!-- /ld -->'
+
+def put_ld(post):
+    h = open(post["path"], encoding="utf-8").read(); blk = ld_block(post)
+    if "<!-- ld -->" in h:
+        h2 = re.sub(r"<!-- ld -->.*?<!-- /ld -->", lambda _: blk, h, flags=re.S)
+    else:
+        i = h.index("</head>"); h2 = h[:i] + blk + "\n" + h[i:]
+    if h2 != h: open(post["path"], "w", encoding="utf-8").write(h2)
+    return h2 != h
+
 def check(allposts):
     bad = []
     for q in allposts:
         h = open(q["path"], encoding="utf-8").read()
         if hub_url(q["lang"]) not in h: bad.append(f"목록 링크 없음: {q['path']}")
+        lds = re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, re.S)
+        if len(lds) != 1: bad.append(f"구조화 데이터 {len(lds)}개(1개여야 함): {q['path']}")
+        else:
+            try:
+                g = json.loads(lds[0])["@graph"]; a = g[0]
+                if a["headline"] != q["title"] or a["url"] != q["url"]: bad.append(f"구조화 데이터 제목/주소 불일치: {q['path']}")
+                if '<h2 id="faq">' in h and not any(x.get("@type") == "FAQPage" for x in g): bad.append(f"FAQ 가 구조화 데이터에 없음: {q['path']}")
+            except Exception as e: bad.append(f"구조화 데이터 JSON 오류 {e}: {q['path']}")
         hub = hub_path(q["lang"])
         if not os.path.exists(hub) or q["url"] not in open(hub, encoding="utf-8").read():
             bad.append(f"목록에 빠짐: {q['path']}")
@@ -132,11 +178,12 @@ def check(allposts):
 if __name__ == "__main__":
     a = sys.argv[1:]; P = posts()
     if a[:1] == ["--all"]:
-        n = sum(put_related(q, P) for q in P)
+        n = sum(put_related(q, P) for q in P); n2 = sum(put_ld(q) for q in posts())
         hubs = [write_hub(l, P) for l in LANGS]
-        print(f"[links] 관련 글 갱신 {n}편, 목록 {[h for h in hubs if h]}")
+        print(f"[links] 관련 글 갱신 {n}편, 구조화 데이터 갱신 {n2}편, 목록 {[h for h in hubs if h]}")
     elif a[:1] == ["--new"] and len(a) == 2:
-        q = next(q for q in P if q["path"] == a[1]); put_related(q, P); print("[links] 목록", write_hub(q["lang"], P))
+        q = next(q for q in P if q["path"] == a[1]); put_related(q, P)
+        q = next(x for x in posts() if x["path"] == a[1]); put_ld(q); print("[links] 목록", write_hub(q["lang"], P))
     elif a[:1] != ["--check"]:
         print(__doc__); sys.exit(2)
     sys.exit(0 if check(posts()) else 1)

@@ -1,0 +1,59 @@
+name: indexnow
+
+# 빙·네이버·Yandex 등 IndexNow 참여 검색엔진에 새/바뀐 페이지를 바로 알린다.
+# ChatGPT 검색은 빙 색인을 쓴다 → 빙에 빨리 들어가게 하는 용도. 키는 공개되는 값이다(사이트 루트 fda31d86f8d980f342ebac42087ccd2e.txt).
+on:
+  push:
+    branches: [main]
+    paths: ['guide/**', '*/guide/**', 'sitemap.xml', 'index.html']
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "sitemap 의 모든 주소 제출"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Wait for Pages deploy
+        run: sleep 150
+      - name: Submit to IndexNow
+        env:
+          ALL: ${{ github.event_name == 'workflow_dispatch' && inputs.all }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess, urllib.request
+          KEY = "fda31d86f8d980f342ebac42087ccd2e"; SITE = "https://mungworks.com/"
+          sm = open("sitemap.xml", encoding="utf-8").read()
+          locs = re.findall(r"<loc>([^<]+)</loc>", sm)
+          if os.environ.get("ALL") == "true":
+              urls = locs
+          else:
+              changed = subprocess.run(["git", "diff", "--name-only", "HEAD^1", "HEAD"], capture_output=True, text=True).stdout.split()
+              urls = []
+              for f in changed:
+                  if f == "index.html": urls.append(SITE)
+                  elif f.endswith("/index.html") and "/guide/" in "/" + f:
+                      urls.append(SITE + f[: -len("index.html")])
+              urls = [u for u in dict.fromkeys(urls) if u in locs]
+          print(f"[indexnow] 제출 대상 {len(urls)}개"); [print(" -", u) for u in urls]
+          if not urls:
+              print("[indexnow] 대상 없음 (바뀐 가이드 페이지 없음)"); raise SystemExit(0)
+          body = json.dumps({"host": "mungworks.com", "key": KEY, "keyLocation": SITE + KEY + ".txt", "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body, headers={"Content-Type": "application/json; charset=utf-8"})
+          try:
+              r = urllib.request.urlopen(req, timeout=30); code = r.status
+          except urllib.error.HTTPError as e:
+              code = e.code; print(e.read()[:300])
+          print(f"[indexnow] 응답 {code} (200·202 = 접수)")
+          open(os.environ["GITHUB_STEP_SUMMARY"], "a").write(f"IndexNow {len(urls)}개 제출, 응답 {code}\n")
+          if code not in (200, 202): raise SystemExit(1)
+          PY
