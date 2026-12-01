@@ -6,6 +6,9 @@ on:
   push:
     branches: [main]
     paths: ['guide/**', '*/guide/**', 'sitemap.xml', 'index.html']
+  # 자동 발행(봇 병합)은 push 이벤트를 만들지 않는다 → 매일 한 번 최근 2일 lastmod 글을 제출
+  schedule:
+    - cron: '7 8 * * *'
   workflow_dispatch:
     inputs:
       all:
@@ -24,10 +27,12 @@ jobs:
         with:
           fetch-depth: 2
       - name: Wait for Pages deploy
+        if: github.event_name == 'push'
         run: sleep 150
       - name: Submit to IndexNow
         env:
           ALL: ${{ github.event_name == 'workflow_dispatch' && inputs.all }}
+          EVENT: ${{ github.event_name }}
         run: |
           python3 - <<'PY'
           import json, os, re, subprocess, urllib.request
@@ -36,6 +41,10 @@ jobs:
           locs = re.findall(r"<loc>([^<]+)</loc>", sm)
           if os.environ.get("ALL") == "true":
               urls = locs
+          elif os.environ.get("EVENT") == "schedule":
+              import datetime
+              cut = (datetime.date.today() - datetime.timedelta(days=2)).isoformat()
+              urls = [u for u, m in re.findall(r"<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>", sm) if m[:10] >= cut]
           else:
               changed = subprocess.run(["git", "diff", "--name-only", "HEAD^1", "HEAD"], capture_output=True, text=True).stdout.split()
               urls = []
