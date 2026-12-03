@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>댕댕마일 다운로드 | Mung Works</title>
+<meta name="description" content="강아지랑 걷고 기프티콘 받는 앱테크, 댕댕마일. 내 폰에 맞는 스토어로 바로 이동합니다.">
+<meta property="og:title" content="댕댕마일 - 강아지랑 걷고 기프티콘 받기">
+<meta property="og:description" content="찍으면 내 폰(안드로이드·아이폰)에 맞는 스토어로 바로 이동해요.">
+<meta property="og:url" content="https://mungworks.com/dm/">
+<style>
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#FFD43B;color:#222;display:flex;min-height:100vh;align-items:center;justify-content:center}
+  .box{background:#fffdf6;border-radius:24px;padding:32px 24px;max-width:360px;width:88%;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+  h1{font-size:24px;margin:0 0 6px}
+  p{margin:0 0 22px;color:#555;font-size:15px}
+  a.btn{display:block;padding:15px;border-radius:14px;margin:10px 0;text-decoration:none;font-weight:700;font-size:16px}
+  .play{background:#222;color:#fff}.ios{background:#fff;color:#222;border:2px solid #222}
+  small{display:block;margin-top:18px;color:#888}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>🐾 댕댕마일</h1>
+  <p id="msg">강아지랑 걷고 기프티콘 받는 앱테크</p>
+  <a class="btn play" id="play" href="https://play.google.com/store/apps/details?id=com.meongmungi.daengdaengmile&referrer=utm_source%3Dqr%26utm_medium%3Doffline%26utm_campaign%3Ddm">Google Play에서 받기</a>
+  <a class="btn ios" id="ios" href="https://apps.apple.com/kr/app/id6838866457?ct=qr">App Store에서 받기</a>
+  <small>멍뭉이 (Mung Works)</small>
+</div>
+<script>
+// [QR-DM 2026-12-03] 찍은 폰 기종에 맞는 스토어로 자동 이동. 판별 못 하면(PC 등) 두 버튼을 그대로 보여준다
+(function () {
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+  var to = isIOS ? document.getElementById('ios').href : (isAndroid ? document.getElementById('play').href : null);
+  if (to) {
+    document.getElementById('msg').textContent = '스토어로 이동하고 있어요…';
+    location.replace(to);
+  }
+})();
+</script>
+</body>
+</html>
