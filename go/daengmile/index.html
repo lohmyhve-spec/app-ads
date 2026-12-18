@@ -25,6 +25,7 @@ main{width:100%;max-width:380px;text-align:center}
 h1{font-size:24px;margin:0 0 8px} p{color:#5B5F66;margin:0 0 24px;line-height:1.5}
 .btn{display:block;padding:15px;border-radius:14px;background:#1B1C1F;color:#fff;text-decoration:none;font-weight:700;margin-bottom:10px}
 .note{font-size:13px;color:#5B5F66;margin-top:12px}
+.code{font-size:26px;font-weight:800;letter-spacing:2px;margin:4px 0 20px}
 footer{margin-top:24px;font-size:12px;color:#8A8E95} footer a{color:#8A8E95}
 </style>
 </head>
@@ -34,11 +35,13 @@ footer{margin-top:24px;font-size:12px;color:#8A8E95} footer a{color:#8A8E95}
   <p>강아지와 산책하면 마일이 쌓여요</p>
   <p class="note" id="moving" hidden>스토어로 이동 중…</p>
   <p class="note" id="soon" hidden>아이폰 버전은 곧 출시됩니다.</p>
+  <div id="codeBox" hidden><p class="note">친구 초대코드</p><p class="code" id="codeTxt"></p></div>
+  <a class="btn" id="btnCopyGo" href="#" hidden>코드 복사하고 App Store로</a>
   <a class="btn" id="btnPlay" href="https://play.google.com/store/apps/details?id=com.meongmungi.daengdaengmile">Google Play에서 받기</a>
   <a class="btn" id="btnIos" href="https://apps.apple.com/kr/app/id6838866457">App Store에서 받기</a>
   <footer>Mung Works · <a href="https://mungworks.com/">mungworks.com</a></footer>
 </main>
-<script>var GO_CFG={play:"https://play.google.com/store/apps/details?id=com.meongmungi.daengdaengmile",appStore:"https://apps.apple.com/kr/app/id6838866457",referrer:false};</script>
+<script>var GO_CFG={play:"https://play.google.com/store/apps/details?id=com.meongmungi.daengdaengmile",appStore:"https://apps.apple.com/kr/app/id6838866457",referrer:true};</script>
 <script src="/go/redirect.js"></script>
 </body>
 </html>
