@@ -61,6 +61,38 @@
     var pu = playUrl(cfg, location.search);
     if (pu !== cfg.play) playBtn.href = pu;
   }
+  // [INVITE-SHARE 2026-12-19] 초대 링크(?code=)로 들어오면 코드를 보여 준다.
+  // 아이폰은 설치 경로로 코드를 넘길 수 없어서, 버튼을 눌러 코드를 복사한 뒤 App Store 로 보낸다(앱이 첫 실행 때 붙여넣기로 읽음).
+  var code = cfg.referrer ? cleanCode(location.search) : null;
+  if (code) {
+    var ct = document.getElementById("codeTxt"); if (ct) ct.textContent = code;
+    var cb = document.getElementById("codeBox"); if (cb) cb.hidden = false;
+  }
+  if (d === "ios" && code && cfg.appStore) {
+    var ib = document.getElementById("btnIos"); if (ib) ib.hidden = true;
+    var go = document.getElementById("btnCopyGo");
+    if (go) {
+      go.hidden = false;
+      go.addEventListener("click", function (e) {
+        e.preventDefault();
+        var done = function () { location.href = cfg.appStore; };
+        var fallback = function () {
+          try {
+            var ta = document.createElement("textarea");
+            ta.value = code; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, code.length);
+            document.execCommand("copy"); document.body.removeChild(ta);
+          } catch (x) {}
+        };
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).then(done, function () { fallback(); done(); });
+          } else { fallback(); done(); }
+        } catch (x) { fallback(); done(); }
+      });
+    }
+    return;
+  }
   if (d === "ios" && !cfg.appStore) {
     var s = document.getElementById("soon"); if (s) s.hidden = false;
     return;
