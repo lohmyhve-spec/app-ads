@@ -63,6 +63,7 @@
 | daengmile | 사용 (한국 전용) | ko | /go/daengmile | ko "댕댕마일 받기" |
 | rainjar | 사용 (미국 전용, Android) | en, es | /go/rainjar | en "Get RainJar", es "Descargar RainJar" |
 | hundredbites | 사용 (iPhone 전용) | en | /go/hundredbites | en "Get 100 Bites" |
+| chordstreak | 사용 (Android, Mung Works Studio 계정) | ko, en, es | /go/chordstreak | ko "ChordStreak 받기", en "Get ChordStreak", es "Descargar ChordStreak" |
 | 나란히 한걸음 | 홍보 안 함 (사장 결정 2026-11-16) | - | - | - |
 
 언어 원칙 (사장 결정 2026-11-16):
@@ -145,6 +146,13 @@ https://mungworks.com/go/<앱>?utm_source=mungworks&amp;utm_medium=guide&amp;utm
 - hundredbites|en|track-baby-first-100-foods(How to track your baby's first 100 foods)
 - hundredbites|en|allergen-introduction-log(How to keep a log while introducing common allergens)
 - hundredbites|en|baby-food-reaction-log(How to log meals and symptoms to show your pediatrician)
+
+### chordstreak
+- chordstreak|ko|guitar-chords-from-song(노래 파일로 기타 코드 따는 방법)
+- chordstreak|en|find-chords-of-a-song(How to find the guitar chords of a song on your phone)
+- chordstreak|es|sacar-acordes-cancion(cómo sacar los acordes de guitarra de una canción en el móvil)
+- chordstreak|ko|hum-to-chord-sheet(직접 치거나 부른 소리를 코드 악보로 남기는 방법)
+- chordstreak|en|capo-easier-chords(How to pick a capo position for easier chord shapes)
 
 ## 5. 조사
 - 그 언어로 웹 검색을 3~5회 한다. 확인한 사실만 쓴다.
@@ -282,6 +290,18 @@ https://mungworks.com/go/<앱>?utm_source=mungworks&amp;utm_medium=guide&amp;utm
 - 결제: 광고와 함께 무료. 한 번 결제하면 광고가 없어지고 보고서가 바로 열린다. 금액은 쓰지 않는다.
 - Android 버전은 없다.
 
+### 6-C. chordstreak (ChordStreak) — Android, Play 설명(ko·en·es)·개인정보처리방침으로 확인 2026-12-31, 사장 설명 "부르거나 치는 음을 듣고 악보로 만들어 준다"
+- 폰에 있는 노래 파일(MP3·M4A·AAC·WAV·FLAC·OGG)을 열면 기타 코드를 적어 주는 앱. 업로드·회원 가입 없음.
+- 마이크로 듣기: 옆에서 치거나 부르는 소리를 실시간으로 듣고 코드를 찾아, 코드 악보(코드 시트)로 저장한다. 오선보·멜로디 악보라고 쓰지 않는다.
+- 연주 화면: 지금 코드를 크게, 손가락 모양(코드 폼), 다음 코드를 보여 주는 색 띠. 색 띠를 누르면 그 위치로 이동.
+- 코드 고치기(무료): 코드 하나 또는 같은 코드 전부를 바꾸고, 다른 후보 코드를 볼 수 있다.
+- 카포 추천: 쉬운 코드 모양이 나오게 카포 위치를 제안하고, 키를 바꾸면 맞춰 바뀐다.
+- 연습 기록: 하루 5분 연습하면 연속 기록(스트릭) 표시.
+- 코드 인식 범위: 무료는 메이저·마이너 코드. Pro 는 7th·sus 추가. 효과가 많거나 악기가 많은 곡은 귀로 확인이 필요할 수 있다.
+- 결제: 광고와 함께 무료. ChordStreak Pro(월간 또는 연간 자동 갱신 구독, 연간은 신규 무료 체험이 있을 수 있음) — 광고 제거, 7th·sus 코드, 구간 반복·느리게 재생. 금액·체험 기간 숫자는 쓰지 않는다.
+- 데이터: 소리는 폰 안에서만 분석하고 서버로 보내지 않는다. 마이크는 "마이크로 듣기" 화면이 열려 있을 때만 쓴다. 곡 목록·코드 결과·연습 시간은 기기에만 저장. 계정·서버 없음.
+- iPhone 버전은 아직 없다 (go 링크는 Play 로 보낸다).
+
 ## 7. 공통 글 규칙
 - 문체: 자연스럽게 쓴다. 한국어는 존댓말.
 - 길이(본문): ko·ja는 공백 빼고 1,200~2,000자, en·it·es·de·fr·pt는 650~1,000단어 (2026-11-16 상향 — 짧은 글은 색인되지 않음). 분량을 채우려고 같은 말을 반복하지 않는다. 그 나라 사용자가 실제로 겪는 상황·원인별 해결 순서·자주 묻는 질문으로 채운다.
@@ -372,6 +392,12 @@ https://mungworks.com/go/<앱>?utm_source=mungworks&amp;utm_medium=guide&amp;utm
 - 알레르기 진단, 음식 도입 시기·양, 증상 판단을 쓰지 않는다.
 - 본문에 한 번 넣는 문장 (App Store 문구 그대로 뜻을 살려): 100 Bites is a record-keeping tool. It does not diagnose allergies or give medical advice. Talk to your pediatrician before introducing allergens, and never re-feed a suspected food to test it. For trouble breathing, swelling or repeated vomiting, call emergency services.
 - 기계 확인 금지 문자열에 추가: "diagnose your", "cure", "safe to feed", "unlimited"
+
+### 7-C. chordstreak 추가 규칙
+- 이 앱은 구독(Pro)이 있다. "구독 없음", "모든 기능 무료"라고 쓰지 않는다. 대신 "기본 코드 따기·코드 고치기·카포 추천은 광고와 함께 무료, 구간 반복·느리게 재생·7th/sus 는 Pro" 로 쓴다.
+- 코드 인식이 100% 정확하다고 쓰지 않는다. "자동으로 적은 코드는 귀로 확인하고 고칠 수 있다"는 문장을 본문에 한 번 넣는다 (그 언어로).
+- 노래 파일은 사용자가 이미 가진 파일로만 설명한다. 음원 내려받기·유튜브 추출 방법은 쓰지 않는다. 특정 곡 제목·가수 이름·가사를 쓰지 않는다.
+- 기계 확인 금지 문자열에 추가: "구독 없음", "no subscription", "sin suscripción", "100%", "오선보", "sheet music notation"
 
 ## 8. HTML
 - guide/hwp-kakao-android/index.html 을 템플릿으로 쓴다.

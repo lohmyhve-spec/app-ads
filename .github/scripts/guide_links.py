@@ -23,7 +23,9 @@ L = {  # 목록 제목, 설명, 관련 글 제목, 전체 보기
 }
 APP_NAME = {"daopen": ("다오픈", "Daopen"), "feverpal": ("우리아이 열기록 (FeverPal)", "FeverPal"),
             "fastingsignal": ("단식시그널", "Fasting Signal"), "penday": ("펜데이", "PenDay"),
-            "bojogeum": ("지원콕", "Jiwonkok"), "multech": ("물한잔", "Mulhanjan")}
+            "bojogeum": ("지원콕", "Jiwonkok"), "multech": ("물한잔", "Mulhanjan"),
+            "daengmile": ("댕댕마일", "Daengmile"), "rainjar": ("RainJar", "RainJar"),
+            "hundredbites": ("100 Bites", "100 Bites"), "chordstreak": ("ChordStreak", "ChordStreak")}
 APP_ORDER = list(APP_NAME)
 
 def hub_path(lang): return "guide/index.html" if lang == "ko" else f"{lang}/guide/index.html"
